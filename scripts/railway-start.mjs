@@ -23,6 +23,7 @@ function run(command, args, extraEnv = {}) {
 }
 
 const prismaBin = [
+  "/opt/prisma/node_modules/.bin/prisma",
   join(process.cwd(), "node_modules", ".bin", "prisma"),
   "/usr/local/bin/prisma",
 ].find((bin) => existsSync(bin));
