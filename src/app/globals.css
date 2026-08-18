@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --brown-dark: #1a0f0a;
+  --brown-medium: #2c1810;
+  --brown-light: #3d2314;
+  --red-primary: #8b1a1a;
+  --red-dark: #6b1212;
+  --cream: #faf6f0;
+  --cream-dark: #f0e8dc;
+  --gold: #c9a227;
+  --gold-light: #d4af37;
+  --green-accent: #2d6a4f;
+  --nav-primary: #e48a08;
+  --nav-primary-dark: #c97807;
+  --nav-surface: #fef3e6;
+}
+
+@theme inline {
+  --color-brown-dark: var(--brown-dark);
+  --color-brown-medium: var(--brown-medium);
+  --color-brown-light: var(--brown-light);
+  --color-red-primary: var(--red-primary);
+  --color-red-dark: var(--red-dark);
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-green-accent: var(--green-accent);
+  --color-nav-primary: var(--nav-primary);
+  --color-nav-primary-dark: var(--nav-primary-dark);
+  --color-nav-surface: var(--nav-surface);
+  --font-sans: var(--font-work-sans);
+  --font-serif: var(--font-nunito);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--brown-dark);
+  font-family: var(--font-work-sans), system-ui, sans-serif;
+}
+
+.pattern-bg {
+  background-color: var(--brown-dark);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.gold-ornament {
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

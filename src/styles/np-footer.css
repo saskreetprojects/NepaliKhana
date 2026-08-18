@@ -1,0 +1,266 @@
+/* Nepali Khana - Footer (np-footer- prefix) */
+
+.np-footer {
+  position: relative;
+  color: var(--brown-dark);
+  background-color: #e8dfd0;
+  background-image: var(--footer-bg);
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.np-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(250, 246, 240, 0.42);
+  pointer-events: none;
+}
+
+.np-footer__main,
+.np-footer__bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.np-footer__main {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 2rem;
+}
+
+@media (min-width: 1024px) {
+  .np-footer__main {
+    padding: 3.5rem 2rem 2rem;
+  }
+}
+
+.np-footer__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .np-footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .np-footer__grid {
+    grid-template-columns: 1.35fr 1fr 1fr 1.15fr 1.2fr;
+    gap: 1.75rem;
+  }
+}
+
+.np-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.np-footer__logo {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+}
+
+.np-footer__brand-name {
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--brown-dark);
+}
+
+.np-footer__brand-np {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--nav-primary);
+}
+
+.np-footer__tagline {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: rgba(44, 24, 16, 0.72);
+  max-width: 20rem;
+}
+
+.np-footer__social {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.np-footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(26, 15, 10, 0.08);
+  color: rgba(44, 24, 16, 0.65);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.np-footer__social-link:hover {
+  background: rgba(228, 138, 8, 0.15);
+  border-color: rgba(228, 138, 8, 0.35);
+  color: var(--nav-primary);
+}
+
+.np-footer__heading {
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--nav-primary);
+}
+
+.np-footer__links {
+  margin-top: 1rem;
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.np-footer__link {
+  display: block;
+  font-size: 0.875rem;
+  color: rgba(44, 24, 16, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.np-footer__link:hover {
+  color: var(--brown-dark);
+}
+
+.np-footer__info {
+  margin-top: 1rem;
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.np-footer__info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.np-footer__info-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.125rem;
+  color: var(--nav-primary);
+}
+
+.np-footer__info-icon--green {
+  color: #1a9e4b;
+}
+
+.np-footer__info-text {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: rgba(44, 24, 16, 0.72);
+}
+
+.np-footer__newsletter-text {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgba(44, 24, 16, 0.68);
+}
+
+.np-footer__form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.np-footer__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(26, 15, 10, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 0.8125rem;
+  color: var(--brown-dark);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.np-footer__input::placeholder {
+  color: rgba(44, 24, 16, 0.4);
+}
+
+.np-footer__input:focus {
+  border-color: var(--nav-primary);
+  background: white;
+}
+
+.np-footer__submit {
+  flex-shrink: 0;
+  padding: 0.625rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: white;
+  background: var(--nav-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.np-footer__submit:hover {
+  background: var(--nav-primary-dark);
+}
+
+.np-footer__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.np-footer__form-msg {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.np-footer__form-msg--ok {
+  color: var(--green-accent);
+}
+
+.np-footer__form-msg--err {
+  color: var(--red-primary);
+}
+
+.np-footer__bottom {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 1.5rem;
+  border-top: 1px solid rgba(26, 15, 10, 0.1);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .np-footer__bottom {
+    padding: 1.25rem 2rem 1.5rem;
+  }
+}
+
+.np-footer__copy {
+  font-size: 0.8125rem;
+  color: rgba(44, 24, 16, 0.55);
+}
