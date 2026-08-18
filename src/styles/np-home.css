@@ -9,7 +9,7 @@
 .np-home__container {
   max-width: 80rem;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 max(1rem, var(--safe-right)) 0 max(1rem, var(--safe-left));
 }
 
 @media (min-width: 1024px) {

@@ -184,12 +184,13 @@
 
 .np-footer__form {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 1rem;
 }
 
 .np-footer__input {
-  flex: 1;
+  flex: 1 1 10rem;
   min-width: 0;
   padding: 0.625rem 0.875rem;
   border-radius: 0.5rem;
@@ -249,7 +250,7 @@
 .np-footer__bottom {
   max-width: 80rem;
   margin: 0 auto;
-  padding: 1.25rem 1rem 1.5rem;
+  padding: 1.25rem 1rem calc(5.5rem + var(--safe-bottom));
   border-top: 1px solid rgba(26, 15, 10, 0.1);
   text-align: center;
 }
@@ -257,6 +258,12 @@
 @media (min-width: 640px) {
   .np-footer__bottom {
     padding: 1.25rem 2rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .np-footer__bottom {
+    padding-bottom: calc(1.5rem + var(--safe-bottom));
   }
 }
 

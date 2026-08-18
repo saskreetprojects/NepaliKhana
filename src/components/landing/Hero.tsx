@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full min-h-[calc(100vh-3.5rem)] overflow-hidden"
+      className="relative w-full min-h-[calc(100dvh-3.5rem)] overflow-hidden"
     >
       <Image
         src="/images/heroimg.png"
@@ -20,7 +20,7 @@ export function Hero() {
         sizes="100vw"
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-7xl items-center px-4 py-14 lg:px-8 lg:py-16">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-7xl items-center px-4 py-14 lg:px-8 lg:py-16">
         <div className="max-w-lg">
           <div className="gold-divider mb-4 max-w-[16rem]">
             <span className="gold-ornament whitespace-nowrap text-xs tracking-[0.22em] text-gold">

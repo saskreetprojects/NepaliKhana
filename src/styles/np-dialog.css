@@ -5,7 +5,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
+  padding: max(1.25rem, var(--safe-top)) max(1.25rem, var(--safe-right))
+    max(1.25rem, var(--safe-bottom)) max(1.25rem, var(--safe-left));
   background: rgba(26, 15, 10, 0.46);
 }
 
@@ -54,7 +55,7 @@
 }
 
 .np-dialog__btn {
-  min-height: 2.625rem;
+  min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border-radius: 0.75rem;
   border: 1px solid rgba(26, 15, 10, 0.12);

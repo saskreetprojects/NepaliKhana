@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Nunito, Work_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -16,11 +16,28 @@ const workSans = Work_Sans({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#faf6f0",
+};
+
 export const metadata: Metadata = {
   title: "Nepali Khana | Authentic Nepali Food in Dubai",
   description:
     "Home-cooked Nepali taste delivered fresh every day in Dubai. Monthly meal packages, daily specials, and authentic dal bhat, momo, and more.",
   metadataBase: new URL(siteUrl),
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Nepali Khana",
+    statusBarStyle: "default",
+  },
   openGraph: {
     title: "Nepali Khana | Authentic Nepali Food in Dubai",
     description:

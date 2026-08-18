@@ -39,6 +39,17 @@
   box-shadow: 0 16px 38px rgba(26, 15, 10, 0.1);
 }
 
+@media (hover: none) {
+  .np-pkg:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .np-pkg--popular:hover {
+    box-shadow: 0 10px 30px rgba(26, 15, 10, 0.09);
+  }
+}
+
 .np-pkg--green {
   --np-pkg-accent: var(--green-accent);
   --np-pkg-tint: rgba(45, 106, 79, 0.1);
@@ -335,5 +346,25 @@
 @media (prefers-reduced-motion: reduce) {
   .np-pkg:hover {
     transform: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .np-pkg {
+    padding: 1.15rem 1rem 1.1rem;
+  }
+
+  .np-pkg__actions {
+    height: auto;
+    min-height: 2.75rem;
+  }
+
+  .np-pkg__cta {
+    min-height: 2.75rem;
+    height: auto;
+    white-space: normal;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    padding: 0.45rem 0.3rem;
   }
 }
