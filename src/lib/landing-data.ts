@@ -23,7 +23,6 @@ export const navLinks = [
 export const dashboardNavLinks = [
   { label: "Dashboard", href: "/dashboard" },
   { label: "Menu", href: "/menu" },
-  { label: "My Subscription", href: "/dashboard/subscription" },
   { label: "Monthly Packages", href: "/packages" },
   { label: "Contact Us", href: "/contact" },
 ];

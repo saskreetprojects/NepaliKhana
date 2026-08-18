@@ -1,13 +1,34 @@
 /* Nepali Khana - Shared inner pages (np-page- prefix, solid colors only) */
 
 .np-page {
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   background: var(--cream);
   color: var(--brown-dark);
 }
 
 .np-page__main {
   flex: 1;
+  min-height: 0;
+}
+
+.np-page--lock {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+html:has(.np-page--lock),
+html:has(.np-page--lock) body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.np-page--lock .np-page__main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .np-page__container {
@@ -660,91 +681,102 @@
   color: rgba(44, 24, 16, 0.7);
 }
 
-/* Contact - modern split layout */
-.np-page-contact__page-header {
-  padding: 1.25rem 0 1rem;
-  border-bottom: 1px solid var(--cream-dark);
-  background: #fff;
-}
-
-.np-page-contact__page-title {
-  margin-top: 0.5rem;
-  font-family: var(--font-nunito), system-ui, sans-serif;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--brown-dark);
-}
-
-.np-page-contact__page-subtitle {
-  margin-top: 0.35rem;
-  font-size: 0.875rem;
-  color: rgba(44, 24, 16, 0.62);
-}
-
-.np-page-contact {
-  padding: 1.25rem 0 2rem;
+/* Contact - single-screen split layout */
+.np-page-contact-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.85rem 0 1rem;
   background: var(--cream);
 }
 
 @media (min-width: 1024px) {
-  .np-page-contact {
-    min-height: calc(100vh - var(--np-header-height, 4.25rem) - 6.5rem);
-    padding: 1.25rem 0;
+  .np-page-contact-screen {
+    padding: 0.9rem 0 1.1rem;
   }
+}
+
+.np-page-contact__page-header {
+  flex-shrink: 0;
+  padding: 0 0 0.75rem;
+  background: transparent;
+  border: 0;
+}
+
+.np-page-contact__page-title {
+  margin: 0;
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--brown-dark);
+}
+
+.np-page-contact {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  background: transparent;
+}
+
+.np-page-contact > .np-page__container {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
 }
 
 .np-page-contact__layout {
   display: grid;
-  gap: 1.5rem;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
 }
 
 @media (min-width: 1024px) {
   .np-page-contact__layout {
-    grid-template-columns: minmax(0, 21rem) 1fr;
-    gap: 1.25rem;
-    align-items: start;
+    grid-template-columns: minmax(17.5rem, 0.9fr) minmax(0, 1.2fr);
+    gap: 1.15rem;
+    align-items: stretch;
   }
 }
 
 .np-page-contact__aside {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.7rem;
+  min-height: 0;
 }
 
 .np-page-contact__hero-card {
-  padding: 1.125rem;
+  padding: 1rem 1.15rem;
   border-radius: 1rem;
   background: var(--brown-dark);
   color: white;
 }
 
-.np-page-contact__hero-label {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
 .np-page-contact__hero-title {
-  margin-top: 0.625rem;
+  margin: 0;
   font-family: var(--font-nunito), system-ui, sans-serif;
-  font-size: 1.0625rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .np-page-contact__whatsapp {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 0.875rem;
-  padding: 0.5625rem 0.875rem;
+  margin-top: 0.8rem;
+  padding: 0.6rem 0.95rem;
   border-radius: 9999px;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-decoration: none;
   color: white;
@@ -759,15 +791,17 @@
 .np-page-contact__channels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.625rem;
+  gap: 0.6rem;
+  min-height: 0;
 }
 
 .np-page-contact__channel {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.75rem;
-  border-radius: 0.875rem;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.85rem;
   background: white;
   border: 1px solid rgba(26, 15, 10, 0.06);
   text-decoration: none;
@@ -788,16 +822,16 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.625rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.6rem;
   background: var(--cream);
   color: var(--nav-primary);
 }
 
 .np-page-contact__channel-label {
   display: block;
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -806,18 +840,19 @@
 
 .np-page-contact__channel-value {
   display: block;
-  margin-top: 0.125rem;
+  margin-top: 0.1rem;
   overflow-wrap: anywhere;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--brown-dark);
 }
 
 .np-page-contact__note {
+  margin-top: auto;
+  padding: 0;
   font-size: 0.75rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: rgba(44, 24, 16, 0.55);
-  padding: 0 0.25rem;
 }
 
 .np-page-contact__note-link {
@@ -831,59 +866,81 @@
 }
 
 .np-page-contact__form-card {
-  padding: 1.125rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 1rem 1.1rem;
   border-radius: 1rem;
   background: white;
   border: 1px solid rgba(26, 15, 10, 0.06);
-  box-shadow: 0 4px 20px rgba(26, 15, 10, 0.04);
+  box-shadow: 0 8px 28px rgba(26, 15, 10, 0.05);
 }
 
 @media (min-width: 1024px) {
   .np-page-contact__form-card {
-    padding: 1.25rem;
+    padding: 1.15rem 1.35rem;
   }
 }
 
 .np-page-contact__form-header {
-  margin-bottom: 0.875rem;
+  margin-bottom: 0.75rem;
 }
 
 .np-page-contact__form-title {
   font-family: var(--font-nunito), system-ui, sans-serif;
-  font-size: 1.125rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--brown-dark);
 }
 
 .np-page-contact__form-desc {
-  margin-top: 0.375rem;
-  font-size: 0.75rem;
+  margin-top: 0.3rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
   color: rgba(44, 24, 16, 0.6);
+}
+
+.np-page-contact__form-fields {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
 }
 
 .np-page-contact__form-row {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 .np-page-contact__form-fields .np-page__field {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
 }
 
 .np-page-contact__form-fields .np-page__label {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.28rem;
   font-size: 0.75rem;
 }
 
 .np-page-contact__form-fields .np-page__input,
 .np-page-contact__form-fields .np-page__select,
 .np-page-contact__form-fields .np-page__textarea {
-  padding: 0.5625rem 0.75rem;
-  font-size: 0.8125rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.875rem;
+}
+
+.np-page-contact__form-fields .np-page__field:has(textarea) {
+  display: flex;
+  flex: 1;
+  min-height: 4.5rem;
+  flex-direction: column;
+  margin-bottom: 0.75rem;
 }
 
 .np-page-contact__form-fields .np-page__textarea {
-  min-height: 5rem;
+  flex: 1;
+  min-height: 4.5rem;
+  resize: none;
 }
 
 @media (min-width: 640px) {
@@ -898,10 +955,11 @@
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.625rem 1.25rem;
+  margin-top: auto;
+  padding: 0.7rem 1.15rem;
   border: none;
-  border-radius: 0.625rem;
-  font-size: 0.8125rem;
+  border-radius: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: white;
   background: var(--nav-primary);
@@ -914,7 +972,7 @@
 }
 
 .np-page-contact__success {
-  margin-top: 0.875rem;
+  margin-top: 0.85rem;
   text-align: center;
   font-size: 0.875rem;
   font-weight: 600;
@@ -1107,7 +1165,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100vh - var(--np-header-height, 4.25rem));
+  min-height: calc(100vh - var(--np-header-height, 3.5rem));
   padding: 2rem 1rem 3rem;
 }
 

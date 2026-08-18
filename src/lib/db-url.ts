@@ -1,12 +1,32 @@
 const LEGACY_SSL_MODES = new Set(["prefer", "require", "verify-ca"]);
 
-/** Align pg v8 SSL mode with upcoming libpq semantics and silence driver warnings. */
+function isPrismaPostgresHost(hostname: string) {
+  return hostname === "prisma.io" || hostname.endsWith(".prisma.io");
+}
+
+function isRailwayPrivateHost(hostname: string) {
+  return hostname.endsWith(".railway.internal");
+}
+
+/** Align pg v8 SSL mode with the host that will actually serve the database. */
 export function normalizeDatabaseUrl(url: string): string {
   try {
     const parsed = new URL(url);
     const sslmode = parsed.searchParams.get("sslmode");
+    const hostname = parsed.hostname;
 
-    if (sslmode && LEGACY_SSL_MODES.has(sslmode)) {
+    // Railway private networking is plaintext inside the mesh.
+    if (isRailwayPrivateHost(hostname)) {
+      parsed.searchParams.delete("sslmode");
+      return parsed.toString();
+    }
+
+    // Prisma Postgres expects verify-full. Leave Railway public URLs on require.
+    if (
+      sslmode &&
+      LEGACY_SSL_MODES.has(sslmode) &&
+      isPrismaPostgresHost(hostname)
+    ) {
       parsed.searchParams.set("sslmode", "verify-full");
       return parsed.toString();
     }

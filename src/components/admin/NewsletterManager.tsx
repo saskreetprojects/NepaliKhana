@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { AdminPagination } from "@/components/admin/AdminPagination";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import type { PaginationMeta } from "@/lib/admin/pagination";
 
 type Subscriber = {
@@ -22,6 +23,8 @@ export function NewsletterManager() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [pendingDelete, setPendingDelete] = useState<Subscriber | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(
     async (page = 1) => {
@@ -50,16 +53,25 @@ export function NewsletterManager() {
     return () => clearTimeout(timer);
   }, [load]);
 
-  const handleDelete = async (sub: Subscriber) => {
-    if (!confirm(`Remove ${sub.email} from newsletter?`)) return;
+  const handleDelete = (sub: Subscriber) => {
+    setError("");
+    setPendingDelete(sub);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    setDeleting(true);
     setError("");
     try {
-      const res = await fetch(`/api/admin/newsletter/${sub.id}`, { method: "DELETE" });
+      const res = await fetch(`/api/admin/newsletter/${pendingDelete.id}`, { method: "DELETE" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Delete failed");
+      setPendingDelete(null);
       load(pagination.page);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Delete failed.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -130,6 +142,25 @@ export function NewsletterManager() {
         </div>
         <AdminPagination pagination={pagination} onPageChange={(p) => load(p)} />
       </div>
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Remove this subscriber?"
+        message={
+          pendingDelete
+            ? `${pendingDelete.email} will be removed from the newsletter list.`
+            : ""
+        }
+        error={error}
+        confirmLabel="Remove"
+        cancelLabel="Keep them"
+        danger
+        busy={deleting}
+        onConfirm={confirmDelete}
+        onClose={() => {
+          if (!deleting) setPendingDelete(null);
+        }}
+      />
     </>
   );
 }

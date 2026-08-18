@@ -13,7 +13,13 @@ import {
 import { PageShell } from "@/components/shared/PageShell";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { PackageCard } from "@/components/shared/PackageCard";
+import {
+  SubscriptionManager,
+  type ManagedSubscription,
+} from "@/components/dashboard/SubscriptionManager";
 import { packages, siteConfig } from "@/lib/landing-data";
+import { getSessionUser } from "@/lib/auth/session";
+import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
   title: "Monthly Packages | Nepali Khana",
@@ -94,7 +100,30 @@ const faqs = [
   },
 ];
 
-export default function PackagesPage() {
+export default async function PackagesPage() {
+  const user = await getSessionUser();
+  let managed: ManagedSubscription | null = null;
+
+  if (user && user.role !== "ADMIN") {
+    const subscription = await prisma.subscription.findUnique({
+      where: { userId: user.id },
+    });
+    if (
+      subscription &&
+      (subscription.status === "ACTIVE" || subscription.status === "PENDING")
+    ) {
+      managed = {
+        id: subscription.id,
+        packageId: subscription.packageId,
+        packageName: subscription.packageName,
+        packagePrice: Number(subscription.packagePrice),
+        status: subscription.status,
+        requestedAt: subscription.requestedAt.toISOString(),
+        approvedAt: subscription.approvedAt?.toISOString() ?? null,
+      };
+    }
+  }
+
   return (
     <PageShell showFooter={false}>
       <PageHeader
@@ -110,6 +139,12 @@ export default function PackagesPage() {
             ))}
           </div>
 
+          {managed ? (
+            <section className="np-plans__section">
+              <SubscriptionManager subscription={managed} embedded />
+            </section>
+          ) : (
+            <>
           <section className="np-plans__section">
             <div className="np-plans__section-head">
               <h2 className="np-plans__section-title">How subscribing works</h2>
@@ -199,6 +234,8 @@ export default function PackagesPage() {
               </Link>
             </div>
           </section>
+            </>
+          )}
         </div>
       </div>
     </PageShell>

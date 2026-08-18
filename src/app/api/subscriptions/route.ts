@@ -37,7 +37,7 @@ function buildWhatsAppMessage({
 }: {
   user: { name: string; email: string };
   selectedPackage: { title: string; price: number };
-  subscriptionId: string;
+  subscriptionId?: string;
   kind: "new" | "change";
 }) {
   const intro =
@@ -45,7 +45,7 @@ function buildWhatsAppMessage({
       ? "I would like to change my monthly meal package."
       : "I would like to subscribe to a monthly meal package.";
 
-  return [
+  const lines = [
     `Hello ${siteConfig.name}!`,
     "",
     intro,
@@ -54,12 +54,20 @@ function buildWhatsAppMessage({
     `Price: AED ${selectedPackage.price} / month`,
     `Name: ${user.name}`,
     `Email: ${user.email}`,
-    `Request ID: ${subscriptionId}`,
+  ];
+
+  if (subscriptionId) {
+    lines.push(`Request ID: ${subscriptionId}`);
+  }
+
+  lines.push(
     "",
-    "My subscription request is now pending admin approval. Please confirm the delivery schedule, address, and next steps with me.",
+    "Please confirm the delivery schedule, address, and next steps with me.",
     "",
     "Thank you!",
-  ].join("\n");
+  );
+
+  return lines.join("\n");
 }
 
 export async function GET() {
@@ -85,7 +93,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = (await request.json()) as { packageId?: unknown };
+    const body = (await request.json()) as { packageId?: unknown; preview?: unknown };
     const packageId = Number(body.packageId);
     const selectedPackage = packages.find((item) => item.id === packageId);
 
@@ -96,6 +104,32 @@ export async function POST(request: Request) {
     const current = await prisma.subscription.findUnique({
       where: { userId: user.id },
     });
+
+    if (body.preview === true) {
+      if (current?.status === "ACTIVE" && current.packageId === selectedPackage.id) {
+        return NextResponse.json(
+          { error: "You are already subscribed to this package." },
+          { status: 409 },
+        );
+      }
+
+      if (current?.status === "PENDING" && current.packageId === selectedPackage.id) {
+        return NextResponse.json(
+          { error: "This package request is already pending approval." },
+          { status: 409 },
+        );
+      }
+
+      const whatsappUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
+        buildWhatsAppMessage({
+          user,
+          selectedPackage,
+          kind: current?.status === "ACTIVE" ? "change" : "new",
+        }),
+      )}`;
+
+      return NextResponse.json({ preview: true, whatsappUrl });
+    }
 
     if (current?.status === "ACTIVE" && current.packageId === selectedPackage.id) {
       return NextResponse.json(

@@ -27,6 +27,7 @@
 }
 
 .np-sub__hero h1,
+.np-sub__hero h2,
 .np-sub__current h2,
 .np-sub__choose h2 {
   margin-top: 0.35rem;
@@ -313,6 +314,14 @@
   margin-top: 0.15rem;
   font-size: 0.75rem;
   color: rgba(44, 24, 16, 0.55);
+}
+
+.np-sub--embedded .np-sub__hero {
+  padding: 1.35rem 1.4rem;
+}
+
+.np-sub--embedded .np-sub__hero h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
 }
 
 @media (min-width: 640px) {

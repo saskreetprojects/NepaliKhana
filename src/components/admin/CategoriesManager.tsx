@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { AdminPagination } from "@/components/admin/AdminPagination";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import type { PaginationMeta } from "@/lib/admin/pagination";
 
 type Category = {
@@ -31,6 +32,8 @@ export function CategoriesManager() {
   const [editing, setEditing] = useState<Category | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<Category | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(async (page = 1) => {
     setLoading(true);
@@ -105,18 +108,25 @@ export function CategoriesManager() {
     }
   };
 
-  const handleDelete = async (cat: Category) => {
-    if (!confirm(`Delete "${cat.name}"? This will also delete ${cat.itemCount} menu item(s).`)) {
-      return;
-    }
+  const handleDelete = (cat: Category) => {
+    setError("");
+    setPendingDelete(cat);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    setDeleting(true);
     setError("");
     try {
-      const res = await fetch(`/api/admin/categories/${cat.id}`, { method: "DELETE" });
+      const res = await fetch(`/api/admin/categories/${pendingDelete.id}`, { method: "DELETE" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Delete failed");
+      setPendingDelete(null);
       load(pagination.page);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Delete failed.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -271,6 +281,24 @@ export function CategoriesManager() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Delete this category?"
+        message={
+          pendingDelete
+            ? `"${pendingDelete.name}" will be removed, along with ${pendingDelete.itemCount} menu item(s).`
+            : ""
+        }
+        error={error}
+        confirmLabel="Delete"
+        cancelLabel="Keep it"
+        danger
+        busy={deleting}
+        onConfirm={confirmDelete}
+        onClose={() => {
+          if (!deleting) setPendingDelete(null);
+        }}
+      />
     </>
   );
 }

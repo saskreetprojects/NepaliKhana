@@ -34,3 +34,72 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Deploy on Railway
+
+This project is set up for Railway with a production Dockerfile, Prisma schema sync on boot, and standalone Next.js output.
+
+### 1. Push the repo to GitHub
+
+Commit the Railway files, then push to GitHub.
+
+### 2. Create the Railway project
+
+1. Go to [railway.com/new](https://railway.com/new).
+2. Choose **Deploy from GitHub repo** and select this repository.
+3. Railway will build with the `Dockerfile`.
+
+### 3. Add Postgres (recommended) or keep Prisma Postgres
+
+In the same Railway project, click **+ New → Database → PostgreSQL**.
+
+On the **NepaliKhana web service → Variables**, add a reference:
+
+```text
+DATABASE_URL=${{Postgres.DATABASE_URL}}
+```
+
+If you keep Prisma Postgres instead, paste that `DATABASE_URL` as a service variable.
+
+### 4. Set the rest of the variables
+
+Set these on the web service (Variables tab):
+
+| Variable | Example |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `https://your-service.up.railway.app` |
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_SECURE` | `false` |
+| `SMTP_USER` | your Gmail address |
+| `SMTP_PASS` | Gmail app password |
+| `SMTP_FROM` | `Nepali Khana <your@gmail.com>` |
+| `GOOGLE_CLIENT_ID` | Google OAuth client id |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret |
+
+`NEXT_PUBLIC_SITE_URL` is baked in at **build** time. Generate a Railway domain first (**Settings → Networking → Generate Domain**), set this variable to `https://that-domain`, then **Redeploy**.
+
+### 5. Google OAuth redirect
+
+In Google Cloud Console, add this authorized redirect URI:
+
+```text
+https://YOUR_RAILWAY_DOMAIN/api/auth/google/callback
+```
+
+### 6. Seed the database once
+
+After the first successful deploy (schema is pushed automatically on boot), seed from your computer with the **production** `DATABASE_URL` in `.env`:
+
+```bash
+npm run db:seed
+```
+
+Change the default admin password after you log in.
+
+### 7. Custom domain (optional)
+
+Settings → Networking → Custom Domain, then update `NEXT_PUBLIC_SITE_URL` and the Google redirect URI to match, and redeploy.

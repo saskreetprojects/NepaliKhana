@@ -14,8 +14,8 @@ export function HeaderBrandMark({ priority = false, href = "/" }: HeaderBrandMar
       <Image
         src={logoUrl}
         alt=""
-        width={56}
-        height={56}
+        width={44}
+        height={44}
         className="np-header__logo"
         priority={priority}
         unoptimized

@@ -1,7 +1,7 @@
 /* Nepali Khana - Header scoped styles (np-header- prefix) */
 
 .np-header {
-  --np-header-height: 4.25rem;
+  --np-header-height: 3.5rem;
   --np-header-line: rgba(26, 15, 10, 0.09);
   --np-header-soft: rgba(26, 15, 10, 0.04);
   position: sticky;
@@ -25,12 +25,12 @@
   max-width: 80rem;
   margin: 0 auto;
   min-height: var(--np-header-height);
-  padding: 0.5rem 1rem;
+  padding: 0.25rem 1rem;
 }
 
 @media (min-width: 1024px) {
   .np-header__inner {
-    padding: 0.5rem 2rem;
+    padding: 0.25rem 2rem;
   }
 }
 
@@ -45,16 +45,16 @@
 }
 
 .np-header__logo {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.125rem;
+  height: 2.125rem;
   object-fit: contain;
   flex-shrink: 0;
 }
 
 @media (min-width: 640px) {
   .np-header__logo {
-    width: 2.875rem;
-    height: 2.875rem;
+    width: 2.375rem;
+    height: 2.375rem;
   }
 }
 
@@ -113,7 +113,7 @@
 
 .np-header__nav-link {
   position: relative;
-  padding: 0.5rem 0.875rem;
+  padding: 0.375rem 0.75rem;
   border-radius: 0.625rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -126,9 +126,9 @@
 .np-header__nav-link::after {
   content: "";
   position: absolute;
-  left: 0.875rem;
-  right: 0.875rem;
-  bottom: 0.3125rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.25rem;
   height: 2px;
   border-radius: 2px;
   background: var(--nav-primary);
@@ -163,8 +163,8 @@
   display: none;
   align-items: center;
   gap: 0.5rem;
-  height: 2.375rem;
-  padding: 0 0.9375rem;
+  height: 2.125rem;
+  padding: 0 0.875rem;
   border-radius: 9999px;
   border: 1px solid var(--np-header-line);
   background: #fff;
@@ -210,8 +210,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 2.375rem;
-  padding: 0 1.125rem;
+  height: 2.125rem;
+  padding: 0 1rem;
   border-radius: 9999px;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -271,7 +271,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  height: 2.375rem;
+  height: 2.125rem;
   margin-left: 0.25rem;
   padding: 0 0.9375rem;
   border-radius: 9999px;
@@ -296,8 +296,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.375rem;
-  height: 2.375rem;
+  width: 2.125rem;
+  height: 2.125rem;
   border-radius: 9999px;
   border: 1px solid var(--np-header-line);
   background: #fff;

@@ -7,6 +7,7 @@ import { Plus, Pencil, Sparkles, Trash2 } from "lucide-react";
 import Image from "next/image";
 import { AdminPagination } from "@/components/admin/AdminPagination";
 import { AdminImageUpload } from "@/components/admin/AdminImageUpload";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import type { PaginationMeta } from "@/lib/admin/pagination";
 
 type CategoryOption = { id: string; name: string; slug: string };
@@ -60,6 +61,8 @@ export function FoodItemsManager() {
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<FoodItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     fetch("/api/admin/categories/all")
@@ -140,16 +143,25 @@ export function FoodItemsManager() {
     }
   };
 
-  const handleDelete = async (item: FoodItem) => {
-    if (!confirm(`Delete "${item.name}"?`)) return;
+  const handleDelete = (item: FoodItem) => {
+    setError("");
+    setPendingDelete(item);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    setDeleting(true);
     setError("");
     try {
-      const res = await fetch(`/api/admin/food-items/${item.id}`, { method: "DELETE" });
+      const res = await fetch(`/api/admin/food-items/${pendingDelete.id}`, { method: "DELETE" });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Delete failed");
+      setPendingDelete(null);
       load(pagination.page);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Delete failed.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -480,6 +492,24 @@ export function FoodItemsManager() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Delete this dish?"
+        message={
+          pendingDelete
+            ? `"${pendingDelete.name}" will be removed from the menu.`
+            : ""
+        }
+        error={error}
+        confirmLabel="Delete"
+        cancelLabel="Keep it"
+        danger
+        busy={deleting}
+        onConfirm={confirmDelete}
+        onClose={() => {
+          if (!deleting) setPendingDelete(null);
+        }}
+      />
     </>
   );
 }

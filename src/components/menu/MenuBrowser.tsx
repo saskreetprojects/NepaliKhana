@@ -50,7 +50,6 @@ const ITEMS_PER_PAGE = 12;
 export function MenuBrowser({ categories, items, todaysSpecials }: MenuBrowserProps) {
   const { addItem } = useCart();
   const specialScrollRef = useRef<HTMLDivElement>(null);
-  const [activeCategory, setActiveCategory] = useState("all");
   const [search, setSearch] = useState("");
   const [foodTypes, setFoodTypes] = useState<string[]>([]);
   const [priceBand, setPriceBand] = useState<string>("all");
@@ -74,10 +73,6 @@ export function MenuBrowser({ categories, items, todaysSpecials }: MenuBrowserPr
 
   const filtered = useMemo(() => {
     let result = [...items];
-
-    if (activeCategory !== "all") {
-      result = result.filter((i) => i.categorySlug === activeCategory);
-    }
 
     if (search.trim()) {
       const q = search.trim().toLowerCase();
@@ -114,9 +109,9 @@ export function MenuBrowser({ categories, items, todaysSpecials }: MenuBrowserPr
     }
 
     return result;
-  }, [items, activeCategory, search, foodTypes, maxPrice, sort]);
+  }, [items, search, foodTypes, maxPrice, sort]);
 
-  const filterKey = `${activeCategory}|${search}|${foodTypes.join(",")}|${priceBand}|${sort}`;
+  const filterKey = `${search}|${foodTypes.join(",")}|${priceBand}|${sort}`;
   if (pageFilterKey !== filterKey) {
     setPageFilterKey(filterKey);
     setCurrentPage(1);
@@ -193,7 +188,7 @@ export function MenuBrowser({ categories, items, todaysSpecials }: MenuBrowserPr
             <input
               type="search"
               className="np-menu-hero__search-input"
-              placeholder="Search for momo, dal bhat, curry…"
+              placeholder="Search for momo, dal bhat, curry..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               aria-label="Search the menu"
@@ -212,24 +207,6 @@ export function MenuBrowser({ categories, items, todaysSpecials }: MenuBrowserPr
         </div>
       </section>
 
-      <nav className="np-menu-catbar" aria-label="Menu categories">
-        <div className="np-menu-shell np-menu-catbar__scroll">
-          {categories.map((cat) => (
-            <button
-              key={cat.slug}
-              type="button"
-              className={`np-menu-catbar__pill ${
-                activeCategory === cat.slug ? "np-menu-catbar__pill--active" : ""
-              }`}
-              onClick={() => setActiveCategory(cat.slug)}
-              aria-current={activeCategory === cat.slug ? "true" : undefined}
-            >
-              {cat.name}
-            </button>
-          ))}
-        </div>
-      </nav>
-
       <div className="np-menu-body">
         <div className="np-menu-shell">
           {todaysSpecials.length > 0 && showTodaysSpecial && (
@@ -241,7 +218,7 @@ export function MenuBrowser({ categories, items, todaysSpecials }: MenuBrowserPr
                     Today&apos;s Special
                   </h2>
                   <p className="np-menu-special-section__subtitle">
-                    Chef&apos;s picks for the day — limited portions, maximum flavour.
+                    Chef&apos;s picks for the day - limited portions, maximum flavour.
                   </p>
                 </div>
                 <button
@@ -319,7 +296,7 @@ export function MenuBrowser({ categories, items, todaysSpecials }: MenuBrowserPr
             <p className="np-menu-toolbar__count">
               {filtered.length === 0
                 ? "No dishes found"
-                : `Showing ${rangeStart}–${rangeEnd} of ${filtered.length} dishes`}
+                : `Showing ${rangeStart}-${rangeEnd} of ${filtered.length} dishes`}
             </p>
 
             <div className="np-menu-toolbar__controls">
@@ -363,7 +340,7 @@ export function MenuBrowser({ categories, items, todaysSpecials }: MenuBrowserPr
                 <option value="popular">Most popular</option>
                 <option value="price-low">Price: low to high</option>
                 <option value="price-high">Price: high to low</option>
-                <option value="name">Name A–Z</option>
+                <option value="name">Name A-Z</option>
                 <option value="newest">Newest</option>
               </select>
 
@@ -384,7 +361,7 @@ export function MenuBrowser({ categories, items, todaysSpecials }: MenuBrowserPr
             <div className="np-menu-empty">
               <p className="np-menu-empty__title">No dishes match your filters</p>
               <p className="np-menu-empty__text">
-                Try a different category or clear your filters to see the full menu.
+                Try a different search or clear your filters to see the full menu.
               </p>
               <button type="button" className="np-menu-empty__btn" onClick={clearFilters}>
                 Clear filters

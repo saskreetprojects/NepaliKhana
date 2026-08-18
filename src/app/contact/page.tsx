@@ -9,17 +9,15 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <PageShell showFooter={false}>
-      <header className="np-page-contact__page-header">
-        <div className="np-page__container">
-          <span className="np-page__eyebrow">Get in Touch</span>
-          <h1 className="np-page-contact__page-title">Contact Us</h1>
-          <p className="np-page-contact__page-subtitle">
-            Questions about orders, packages, or delivery? We are here to help.
-          </p>
-        </div>
-      </header>
-      <ContactForm />
+    <PageShell showFooter={false} lockViewport>
+      <div className="np-page-contact-screen">
+        <header className="np-page-contact__page-header">
+          <div className="np-page__container">
+            <h1 className="np-page-contact__page-title">Contact Us</h1>
+          </div>
+        </header>
+        <ContactForm />
+      </div>
     </PageShell>
   );
 }

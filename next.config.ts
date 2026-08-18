@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+  serverExternalPackages: ["@prisma/adapter-pg", "pg", "cloudinary"],
+  outputFileTracingIncludes: {
+    "*": ["./src/generated/prisma/**/*", "./prisma/**/*"],
+  },
   async headers() {
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },

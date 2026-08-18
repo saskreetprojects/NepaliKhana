@@ -30,7 +30,7 @@ const quickLinks = [
     icon: ShoppingBag,
   },
   {
-    href: "/dashboard/subscription",
+    href: "/packages#my-subscription",
     label: "Manage subscription",
     description: "Change, cancel, or follow up on your monthly meal plan.",
     icon: Package,
@@ -135,7 +135,7 @@ export default async function DashboardPage() {
                         <strong>{status.label}</strong>
                       </div>
                     </div>
-                    <Link href="/dashboard/subscription" className="np-dashboard__plan-manage">
+                    <Link href="/packages#my-subscription" className="np-dashboard__plan-manage">
                       Manage subscription
                       <ArrowRight aria-hidden />
                     </Link>
@@ -147,7 +147,7 @@ export default async function DashboardPage() {
                     </span>
                     <div>
                       <p>Choose a monthly package and send your request in a few clicks.</p>
-                      <Link href="/dashboard/subscription">
+                      <Link href="/packages#my-subscription">
                         Manage subscription <ArrowRight aria-hidden />
                       </Link>
                     </div>

@@ -27,7 +27,6 @@ export function ContactForm() {
         <div className="np-page-contact__layout">
           <aside className="np-page-contact__aside">
             <div className="np-page-contact__hero-card">
-              <p className="np-page-contact__hero-label">We&apos;re here to help</p>
               <h2 className="np-page-contact__hero-title">
                 Reach us anytime for orders, packages, or delivery questions.
               </h2>

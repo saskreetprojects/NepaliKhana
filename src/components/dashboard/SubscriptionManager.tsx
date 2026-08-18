@@ -14,6 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { packages } from "@/lib/landing-data";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import "@/styles/np-subscription.css";
 
 export type ManagedSubscription = {
@@ -64,9 +65,10 @@ function formatDate(value: string | null) {
 
 type Props = {
   subscription: ManagedSubscription | null;
+  embedded?: boolean;
 };
 
-export function SubscriptionManager({ subscription: initial }: Props) {
+export function SubscriptionManager({ subscription: initial, embedded = false }: Props) {
   const router = useRouter();
   const [subscription, setSubscription] = useState(initial);
   const [selectedId, setSelectedId] = useState(
@@ -74,7 +76,10 @@ export function SubscriptionManager({ subscription: initial }: Props) {
   );
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [awaitingConfirm, setAwaitingConfirm] = useState(false);
   const [pending, startTransition] = useTransition();
+  const [popup, setPopup] = useState<"cancel" | "cancelled" | null>(null);
+  const [cancellingActive, setCancellingActive] = useState(false);
 
   const status = subscription ? statusCopy[subscription.status] : null;
   const StatusIcon = status?.icon;
@@ -117,37 +122,40 @@ export function SubscriptionManager({ subscription: initial }: Props) {
       const response = await fetch("/api/subscriptions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ packageId: selectedPackage.id, preview: true }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.whatsappUrl) {
+        whatsappWindow?.close();
+        throw new Error(data.error ?? "Could not open WhatsApp.");
+      }
+
+      if (whatsappWindow) whatsappWindow.location.href = data.whatsappUrl;
+      else window.location.href = data.whatsappUrl;
+      setAwaitingConfirm(true);
+      setMessage("Send the WhatsApp message, then confirm below. Nothing is pending until you confirm.");
+    });
+  };
+
+  const confirmRequest = () => {
+    if (!selectedPackage) return;
+    runAction(async () => {
+      const response = await fetch("/api/subscriptions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ packageId: selectedPackage.id }),
       });
       const data = await response.json();
       if (!response.ok || !data.subscription) {
-        whatsappWindow?.close();
-        throw new Error(data.error ?? "Could not update your subscription.");
+        throw new Error(data.error ?? "Could not save your request.");
       }
-
       setSubscription(data.subscription);
-      setMessage("Request sent. Complete the WhatsApp message to confirm details.");
-      if (data.whatsappUrl) {
-        if (whatsappWindow) whatsappWindow.location.href = data.whatsappUrl;
-        else window.location.href = data.whatsappUrl;
-      } else {
-        whatsappWindow?.close();
-      }
+      setAwaitingConfirm(false);
+      setMessage("Request saved as pending. We will confirm it shortly.");
     });
   };
 
   const cancelSubscription = () => {
-    if (!canCancel) return;
-    if (
-      !window.confirm(
-        subscription?.status === "ACTIVE"
-          ? "Cancel your active monthly package?"
-          : "Cancel this pending subscription request?",
-      )
-    ) {
-      return;
-    }
-
     runAction(async () => {
       const response = await fetch("/api/subscriptions", {
         method: "PATCH",
@@ -159,7 +167,7 @@ export function SubscriptionManager({ subscription: initial }: Props) {
         throw new Error(data.error ?? "Could not cancel your subscription.");
       }
       setSubscription(data.subscription);
-      setMessage("Your subscription has been cancelled.");
+      setPopup("cancelled");
     });
   };
 
@@ -184,20 +192,22 @@ export function SubscriptionManager({ subscription: initial }: Props) {
   };
 
   return (
-    <div className="np-sub">
+    <div className={`np-sub${embedded ? " np-sub--embedded" : ""}`} id={embedded ? "my-subscription" : undefined}>
       <header className="np-sub__hero">
         <div>
-          <span className="np-sub__eyebrow">Subscription management</span>
-          <h1>My monthly package</h1>
+          <span className="np-sub__eyebrow">My Subscription</span>
+          {embedded ? <h2>Your monthly package</h2> : <h1>My monthly package</h1>}
           <p>View your plan, request a change, follow up on WhatsApp, or cancel anytime.</p>
         </div>
-        <Link href="/packages" className="np-sub__hero-link">
-          Compare packages
-          <ArrowRight aria-hidden />
-        </Link>
+        {!embedded && (
+          <Link href="/packages" className="np-sub__hero-link">
+            Compare packages
+            <ArrowRight aria-hidden />
+          </Link>
+        )}
       </header>
 
-      {(error || message) && (
+      {(error || message) && popup !== "cancel" && (
         <div
           className={`np-sub__alert ${error ? "np-sub__alert--error" : "np-sub__alert--ok"}`}
           role="status"
@@ -245,14 +255,25 @@ export function SubscriptionManager({ subscription: initial }: Props) {
                 </button>
               )}
               {canCancel && (
-                <button type="button" className="np-sub__btn np-sub__btn--danger" onClick={cancelSubscription} disabled={pending}>
+                <button
+                  type="button"
+                  className="np-sub__btn np-sub__btn--danger"
+                  onClick={() => {
+                    setError("");
+                    setCancellingActive(subscription.status === "ACTIVE");
+                    setPopup("cancel");
+                  }}
+                  disabled={pending}
+                >
                   <XCircle aria-hidden />
                   {subscription.status === "ACTIVE" ? "Cancel subscription" : "Cancel request"}
                 </button>
               )}
-              <Link href="/dashboard" className="np-sub__btn">
-                Back to dashboard
-              </Link>
+              {!embedded && (
+                <Link href="/dashboard" className="np-sub__btn">
+                  Back to dashboard
+                </Link>
+              )}
             </div>
           </>
         ) : (
@@ -284,7 +305,10 @@ export function SubscriptionManager({ subscription: initial }: Props) {
                 className={`np-sub__option ${selected ? "np-sub__option--selected" : ""} ${
                   isCurrent ? "np-sub__option--current" : ""
                 }`}
-                onClick={() => setSelectedId(pkg.id)}
+                onClick={() => {
+              setSelectedId(pkg.id);
+              setAwaitingConfirm(false);
+            }}
               >
                 <span className="np-sub__option-thumb">
                   <Image src={pkg.image} alt="" fill className="object-cover" sizes="64px" />
@@ -304,22 +328,75 @@ export function SubscriptionManager({ subscription: initial }: Props) {
             <strong>{selectedPackage?.title}</strong>
             <span>AED {selectedPackage?.price} / month</span>
           </div>
-          <button
-            type="button"
-            className="np-sub__btn np-sub__btn--primary"
-            onClick={requestPackage}
-            disabled={
-              pending ||
-              !selectedPackage ||
-              (subscription?.status === "ACTIVE" && selectedId === subscription.packageId) ||
-              (subscription?.status === "PENDING" && selectedId === subscription.packageId)
-            }
-          >
-            <RefreshCw aria-hidden />
-            {pending ? "Saving..." : requestLabel}
-          </button>
+          {awaitingConfirm ? (
+            <div className="np-sub__actions" style={{ marginTop: 0 }}>
+              <button
+                type="button"
+                className="np-sub__btn np-sub__btn--primary"
+                onClick={confirmRequest}
+                disabled={pending}
+              >
+                I sent the message
+              </button>
+              <button
+                type="button"
+                className="np-sub__btn"
+                onClick={() => {
+                  setAwaitingConfirm(false);
+                  setMessage("");
+                }}
+                disabled={pending}
+              >
+                Not now
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="np-sub__btn np-sub__btn--primary"
+              onClick={requestPackage}
+              disabled={
+                pending ||
+                !selectedPackage ||
+                (subscription?.status === "ACTIVE" && selectedId === subscription.packageId) ||
+                (subscription?.status === "PENDING" && selectedId === subscription.packageId)
+              }
+            >
+              <RefreshCw aria-hidden />
+              {pending ? "Opening WhatsApp..." : requestLabel}
+            </button>
+          )}
         </div>
       </section>
+
+      <ConfirmDialog
+        open={popup !== null}
+        title={
+          popup === "cancelled"
+            ? "Cancelled"
+            : cancellingActive
+              ? "Cancel this package?"
+              : "Cancel this request?"
+        }
+        message={
+          popup === "cancelled"
+            ? cancellingActive
+              ? "Your monthly package has been cancelled. You can subscribe again anytime."
+              : "Your pending request has been cancelled."
+            : cancellingActive
+              ? "Your monthly meal plan will stop. You can pick a package again whenever you like."
+              : "We will not keep this pending request. You can start again from any package."
+        }
+        error={popup === "cancel" ? error : undefined}
+        confirmLabel={popup === "cancelled" ? "OK" : "Yes, cancel"}
+        cancelLabel={popup === "cancel" ? "Keep it" : undefined}
+        danger={popup === "cancel"}
+        busy={popup === "cancel" && pending}
+        onConfirm={popup === "cancel" ? cancelSubscription : () => setPopup(null)}
+        onClose={() => {
+          if (!pending) setPopup(null);
+        }}
+      />
     </div>
   );
 }
