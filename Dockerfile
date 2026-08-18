@@ -36,16 +36,16 @@ COPY --from=prisma-cli /opt/prisma /opt/prisma
 WORKDIR /app
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
-COPY --from=builder --chown=nextjs:nodejs /app/prisma.config.ts ./prisma.config.ts
+COPY --from=builder --chown=nextjs:nodejs /app/prisma.config.mjs ./prisma.config.mjs
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/railway-start.mjs ./railway-start.mjs
 
-# prisma.config.ts resolves "prisma/config" from /app/node_modules.
+# prisma.config.mjs resolves "prisma/config" from /app/node_modules.
 # Only link the CLI package itself — do not replace standalone @prisma/*.
 RUN mkdir -p node_modules \
   && ln -sfn /opt/prisma/node_modules/prisma node_modules/prisma \
   && ln -sfn /opt/prisma/node_modules/dotenv node_modules/dotenv \
   && ln -sfn /opt/prisma/node_modules/.bin/prisma /usr/local/bin/prisma \
-  && chown -R nextjs:nodejs prisma prisma.config.ts railway-start.mjs node_modules/prisma node_modules/dotenv
+  && chown -R nextjs:nodejs prisma prisma.config.mjs railway-start.mjs node_modules/prisma node_modules/dotenv
 
 USER nextjs
 EXPOSE 3000

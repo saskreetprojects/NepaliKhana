@@ -20,6 +20,6 @@ copyDir("public", join(standaloneDir, "public"));
 copyDir("prisma", join(standaloneDir, "prisma"));
 copyDir("src/generated/prisma", join(standaloneDir, "src/generated/prisma"));
 
-if (existsSync("prisma.config.ts")) {
-  cpSync("prisma.config.ts", join(standaloneDir, "prisma.config.ts"));
+if (existsSync("prisma.config.mjs")) {
+  cpSync("prisma.config.mjs", join(standaloneDir, "prisma.config.mjs"));
 }
