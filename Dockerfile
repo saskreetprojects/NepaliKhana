@@ -24,20 +24,15 @@ ENV HOSTNAME=0.0.0.0
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
-WORKDIR /opt/prisma
-RUN npm init -y >/dev/null 2>&1 \
-  && npm install prisma@7.8.0 dotenv@17.4.2 --omit=dev --no-save \
-  && ln -sf /opt/prisma/node_modules/.bin/prisma /usr/local/bin/prisma \
-  && npm cache clean --force
-
 WORKDIR /app
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 COPY --from=builder --chown=nextjs:nodejs /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/railway-start.mjs ./railway-start.mjs
-RUN mkdir -p node_modules \
-  && cp -R /opt/prisma/node_modules/dotenv node_modules/dotenv \
-  && chown -R nextjs:nodejs node_modules/dotenv prisma prisma.config.ts railway-start.mjs
+
+# prisma.config.ts imports "prisma/config", so the CLI package must live in /app/node_modules.
+RUN npm install prisma@7.8.0 dotenv@17.4.2 --omit=dev --no-save \
+  && chown -R nextjs:nodejs /app
 
 USER nextjs
 EXPOSE 3000
