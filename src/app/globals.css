@@ -38,6 +38,11 @@
   --font-serif: var(--font-nunito);
 }
 
+html, body {
+  width: 100%;
+  max-width: 100%;
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
@@ -69,22 +74,32 @@ button {
 
 .np-fab-whatsapp {
   position: fixed;
-  right: max(1.25rem, var(--safe-right));
-  bottom: max(1.25rem, var(--safe-bottom));
+  right: 0;
+  bottom: 0;
   z-index: 50;
   display: flex;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: auto;
+  height: auto;
+  padding: 0.65rem max(0.65rem, var(--safe-right)) max(0.65rem, var(--safe-bottom))
+    0.65rem;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+}
+
+.np-fab-whatsapp__btn {
+  display: flex;
+  width: 3.25rem;
+  height: 3.25rem;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background: #22c55e;
-  color: #fff;
-  box-shadow: 0 10px 24px rgba(26, 15, 10, 0.18);
+  background: #25d366;
+  box-shadow: 0 8px 18px rgba(26, 15, 10, 0.2);
 }
 
-.np-fab-whatsapp:hover {
-  background: #16a34a;
+.np-fab-whatsapp:hover .np-fab-whatsapp__btn {
+  background: #1ebe5d;
 }
 
 .pattern-bg {

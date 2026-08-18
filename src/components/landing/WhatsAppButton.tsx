@@ -17,7 +17,9 @@ export function WhatsAppButton() {
       className="np-fab-whatsapp"
       aria-label="Chat on WhatsApp"
     >
-      <WhatsAppIcon className="h-7 w-7" />
+      <span className="np-fab-whatsapp__btn">
+        <WhatsAppIcon className="h-7 w-7" />
+      </span>
     </a>
   );
 }
